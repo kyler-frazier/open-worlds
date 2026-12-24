@@ -12,7 +12,7 @@ RUN npm run build
 
 FROM nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8 AS runtime
 # Alpine fixes land here before a rebuilt base image does.
-RUN apk upgrade --no-cache
+RUN apk upgrade --no-cache --timeout 60
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
