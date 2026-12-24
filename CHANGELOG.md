@@ -8,6 +8,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- mc-router is 1.58.7, fixing GHSA-5gqc-w4w8-ffhj: two small login packets
+  could run it out of memory, an unauthenticated denial of service on the
+  Minecraft port.
 - nginx (edge and web) is 1.31.9, fixing CVE-2026-123007, CVE-2026-123633 and
   the other flaws in the same advisory.
 
