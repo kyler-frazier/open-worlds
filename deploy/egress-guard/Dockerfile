@@ -8,10 +8,11 @@
 # Runs as root holding exactly two capabilities -- NET_ADMIN to program the
 # world's firewall and NET_BIND_SERVICE for :53 and the low source ports that
 # mark its upstream queries as its own. The orchestrator grants nothing else.
-FROM python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
+FROM python:3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
 # Stdlib only: the base image's pip, and what it vendors, is never used.
 RUN python -m pip uninstall -y pip \
-  && apk add --no-cache nftables
+  && apk upgrade --no-cache --timeout 60 \
+  && apk add --no-cache --timeout 60 nftables
 
 WORKDIR /app
 COPY egress-guard/trust.py dns-observer/resolver.py egress-guard/guard.py egress-guard/webgate.py /app/
