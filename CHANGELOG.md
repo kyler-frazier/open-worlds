@@ -8,6 +8,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- The Docker socket proxy is `tecnativa/docker-socket-proxy:3.4` (HAProxy
+  3.4.10), fixing CVE-2026-78120 and CVE-2026-90678 in HAProxy 3.4.2. Upstream
+  no longer publishes version tags.
 - mc-router is 1.58.7, fixing GHSA-5gqc-w4w8-ffhj: two small login packets
   could run it out of memory, an unauthenticated denial of service on the
   Minecraft port.
