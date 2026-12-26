@@ -531,7 +531,7 @@ services:
 
   cadvisor:
     # Published on ghcr.io from v0.56; gcr.io stopped at v0.55.1.
-    image: ghcr.io/google/cadvisor:v0.61.1@sha256:4929b70e82079d001d0028b85d6a4dd25ad4666b719455c9542b983489963916
+    image: ghcr.io/google/cadvisor:v0.62.0@sha256:9147ad910480c9e00cc47cd5519b9477de2e91c643faa9f85f1226cb3a23d8f3
     restart: unless-stopped
     # Tuned down so an idle host can reach deep CPU sleep states: every 30s,
     # Docker containers only, only the metric families the dashboards read.
@@ -557,7 +557,7 @@ services:
       - monitoring
 
   grafana:
-    image: grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+    image: grafana/grafana:13.4.1@sha256:5733544633c2af3000acf7cb689848aaa9a87f8562d15e3f27b3f0f1341263a7
     restart: unless-stopped
     <<: *hardened
     mem_limit: 768m
