@@ -1,10 +1,16 @@
 # Socket proxy configuration
 
 `haproxy.cfg.template` is the stock template from
-`tecnativa/docker-socket-proxy:0.3.0` with blocks added, marked
-`Local addition`. The image's entrypoint substitutes `${BIND_CONFIG}` into this
+`tecnativa/docker-socket-proxy` with blocks added, marked `Local addition`.
+Upstream's template has not changed since 0.3.0 (it is the same in the `3.4`
+image pinned now). The image's entrypoint substitutes `${BIND_CONFIG}` into this
 file and runs the result, so mounting it over the original is all that is
 needed.
+
+Upstream publishes only rolling tags (`3.4`, `lts`), rebuilt weekly on a fresh
+HAProxy. The pin is `3.4` by digest, so Dependabot proposes each rebuild. Before
+taking one that changes upstream's template or entrypoint, check that the
+requests under *Verifying* still get the same answers.
 
 ## What the addition does
 
