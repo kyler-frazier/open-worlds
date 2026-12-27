@@ -8,6 +8,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- The Docker socket proxy refuses `POST /containers/{id}/exec`. `EXEC: 0` did
+  not cover it, so an exec could be created in a world container.
 - The Docker socket proxy is `tecnativa/docker-socket-proxy:3.4` (HAProxy
   3.4.10), fixing CVE-2026-78120 and CVE-2026-90678 in HAProxy 3.4.2. Upstream
   no longer publishes version tags.

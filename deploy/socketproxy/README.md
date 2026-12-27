@@ -64,6 +64,10 @@ up as an error naming the setting rather than a bare 403.
 Networks are read-only, and the only image write is a pull of one of the two
 game repos.
 
+Creating an exec (`POST /containers/{id}/exec`) is refused for every container.
+`EXEC=0` does not cover it: that switch only matches `/exec/{id}`. The platform
+never uses exec, so there is nothing for world-manager's own check to mirror.
+
 `WORLDS_ROOT`, `GAMES_NETWORK` and `GUARD_IMAGE` come from the compose file and
 are spliced into regexes, so they must match what world-manager sends.
 
@@ -126,6 +130,7 @@ run(){ docker run --rm --network open-worlds_socketproxy \
 
 run -X POST   "$P/containers/open-worlds-db-1/stop"   # 403
 run -X DELETE "$P/containers/open-worlds-edge-1"      # 403
+run -X POST   "$P/containers/game-world-demo/exec"             # 403
 run -X POST   "$P/containers/game-world-demo/stop"             # allowed (404 if absent)
 run           "$P/containers/json?all=1"                       # 200
 ```
