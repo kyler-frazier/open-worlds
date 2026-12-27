@@ -37,7 +37,7 @@ x-api-image: &api-image
   build:
     context: ../api
     dockerfile: Dockerfile
-  image: open-worlds-api:latest
+  image: ${OPEN_WORLDS_IMAGE_PREFIX:-}open-worlds-api:${OPEN_WORLDS_IMAGE_TAG:-latest}
   security_opt:
     - no-new-privileges:true
   cap_drop:
@@ -101,7 +101,7 @@ x-platform-config: &platform-config
   PLATFORM_EGRESS_BLOCKING_DEFAULT: ${PLATFORM_EGRESS_BLOCKING_DEFAULT:-false}
   PLATFORM_EGRESS_OVERRIDE_ACTORS: ${PLATFORM_EGRESS_OVERRIDE_ACTORS:-none}
   PLATFORM_EGRESS_GUARD_ENABLED: ${PLATFORM_EGRESS_GUARD_ENABLED:-true}
-  PLATFORM_EGRESS_GUARD_IMAGE: ${PLATFORM_EGRESS_GUARD_IMAGE:-open-worlds-egress-guard:latest}
+  PLATFORM_EGRESS_GUARD_IMAGE: ${PLATFORM_EGRESS_GUARD_IMAGE:-${OPEN_WORLDS_IMAGE_PREFIX:-}open-worlds-egress-guard:${OPEN_WORLDS_IMAGE_TAG:-latest}}
   PLATFORM_MAX_WORLDS_PER_USER: ${PLATFORM_MAX_WORLDS_PER_USER:-10}
   PLATFORM_AUTO_STOP_AFTER_SECONDS: ${PLATFORM_AUTO_STOP_AFTER_SECONDS:-600}
   PLATFORM_WAKE_GRACE_SECONDS: ${PLATFORM_WAKE_GRACE_SECONDS:-180}
@@ -222,7 +222,7 @@ services:
       # world-manager sends exactly.
       WORLDS_ROOT: ${PLATFORM_DATA_ROOT:-/srv/games}/worlds
       GAMES_NETWORK: games
-      GUARD_IMAGE: ${PLATFORM_EGRESS_GUARD_IMAGE:-open-worlds-egress-guard:latest}
+      GUARD_IMAGE: ${PLATFORM_EGRESS_GUARD_IMAGE:-${OPEN_WORLDS_IMAGE_PREFIX:-}open-worlds-egress-guard:${OPEN_WORLDS_IMAGE_TAG:-latest}}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       # Upstream grants per endpoint, so CONTAINERS + POST would allow stopping
@@ -367,7 +367,7 @@ services:
     build:
       context: ../web
       dockerfile: Dockerfile
-    image: open-worlds-web:latest
+    image: ${OPEN_WORLDS_IMAGE_PREFIX:-}open-worlds-web:${OPEN_WORLDS_IMAGE_TAG:-latest}
     restart: unless-stopped
     <<: *hardened
     # nginx's master starts as root and drops its workers to the nginx user.
@@ -385,7 +385,7 @@ services:
     build:
       context: .
       dockerfile: egress-exporter/Dockerfile
-    image: egress-exporter:latest
+    image: ${OPEN_WORLDS_IMAGE_PREFIX:-}open-worlds-egress-exporter:${OPEN_WORLDS_IMAGE_TAG:-latest}
     restart: unless-stopped
     # Reachable by VictoriaMetrics only; not on `games`.
     networks: [monitoring]
@@ -412,7 +412,7 @@ services:
     build:
       context: ./dns-observer
       dockerfile: Dockerfile
-    image: dns-observer:latest
+    image: ${OPEN_WORLDS_IMAGE_PREFIX:-}open-worlds-dns-observer:${OPEN_WORLDS_IMAGE_TAG:-latest}
     restart: unless-stopped
     networks:
       games:
@@ -441,7 +441,7 @@ services:
     build:
       context: .
       dockerfile: egress-guard/Dockerfile
-    image: open-worlds-egress-guard:latest
+    image: ${OPEN_WORLDS_IMAGE_PREFIX:-}open-worlds-egress-guard:${OPEN_WORLDS_IMAGE_TAG:-latest}
 
   # App edge: the stack's own reverse proxy, owning application routing (web vs
   # api, blocked paths). TLS is terminated by an outer proxy, which forwards

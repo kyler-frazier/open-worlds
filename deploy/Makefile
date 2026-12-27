@@ -1,11 +1,12 @@
 COMPOSE = docker compose
 
-.PHONY: help preflight verify host-config up down shutdown logs build migrate ps net scan
+.PHONY: help preflight verify host-config up down shutdown logs build pull migrate ps net scan
 
 help:
 	@echo "Targets:"
 	@echo "  net          create the external 'games' network (one-time)"
 	@echo "  build        build the api/worker, web and egress-guard images"
+	@echo "  pull         fetch a release's images instead of building"
 	@echo "  up           start the core stack"
 	@echo "  down         stop the core stack (leaves worlds running)"
 	@echo "  shutdown     save and stop every world, then the stack"
@@ -48,6 +49,13 @@ net:
 build:
 	$(COMPOSE) build --pull
 	$(COMPOSE) --profile guard build --pull egress-guard
+
+# The alternative to `build`: fetch a release's images from the registry. Needs
+# OPEN_WORLDS_IMAGE_PREFIX and OPEN_WORLDS_IMAGE_TAG in .env (see README.md);
+# without them the image names are local ones and there is nothing to pull.
+pull:
+	$(COMPOSE) pull
+	$(COMPOSE) --profile guard pull egress-guard
 
 # net first: preflight renders every service's config, and the ones on the
 # external games network cannot render until it exists (a fresh host).
