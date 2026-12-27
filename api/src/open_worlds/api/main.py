@@ -120,7 +120,7 @@ def create_app() -> FastAPI:
 
     app = FastAPI(
         title="Open Worlds API",
-        version="0.1.0",
+        version="0.2.0",
         docs_url=None,
         redoc_url=None,
         openapi_url=None,
