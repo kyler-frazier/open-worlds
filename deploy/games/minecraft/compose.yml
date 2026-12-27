@@ -43,7 +43,7 @@ services:
     build:
       context: ./offline-placeholder
       dockerfile: Dockerfile
-    image: mc-offline-placeholder:latest
+    image: ${OPEN_WORLDS_IMAGE_PREFIX:-}open-worlds-offline-placeholder:${OPEN_WORLDS_IMAGE_TAG:-latest}
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true

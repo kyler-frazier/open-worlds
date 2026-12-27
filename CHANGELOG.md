@@ -6,8 +6,17 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- A release publishes the stack's own images to
+  `ghcr.io/kyler-frazier/open-worlds-*`, and `make pull` runs one without
+  building.
+
 ### Changed
 
+- Locally built images are all named `open-worlds-*`; `egress-exporter`,
+  `dns-observer`, `pal-waker` and `mc-offline-placeholder` were not. Run
+  `make build` before `make up` when updating.
 - The Minecraft server image is `itzg/minecraft-server` 2026.12.0. Each Minecraft
   world reinstalls on its next start.
 

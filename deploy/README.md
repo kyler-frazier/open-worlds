@@ -156,6 +156,21 @@ and restarts Docker. On a host that already runs containers, read the RUNBOOK's
 *Container UID remapping* section first: remapping switches Docker to a new
 storage root.
 
+### Running a release without building
+
+Each release from 0.2.0 on publishes the images this stack builds to
+`ghcr.io/kyler-frazier/open-worlds-*`, with provenance and an SBOM. To use them,
+check out the release's tag, so the compose files match the images, and set in
+`.env`:
+
+```bash
+OPEN_WORLDS_IMAGE_PREFIX=ghcr.io/kyler-frazier/
+OPEN_WORLDS_IMAGE_TAG=0.2.0   # the release, without the "v"
+```
+
+Then run `make pull` in place of `make build`. The images are `linux/amd64`.
+With neither variable set, `make build` and local image names apply as before.
+
 Open `PLATFORM_WEB_ORIGIN` and sign in with Google. The first sign-in shows your
 Google `sub` on the pending screen; put it in `PLATFORM_ADMIN_GOOGLE_SUBS` and
 `make up` again to become an admin ([Bootstrapping the first admin](#bootstrapping-the-first-admin)).
