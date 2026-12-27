@@ -227,12 +227,12 @@ class _RconAdminClient(AdminClient):
 class MinecraftAdapter(GameAdapter):
     game = "MINECRAFT"
     display_name = "Minecraft"
-    # By digest (release 2026.11.0). The image downloads the server jar for
+    # By digest (release 2026.12.0). The image downloads the server jar for
     # VERSION/TYPE itself. Dependabot cannot see a pin in Python;
     # scripts/game-images.sh --check (weekly in CI) reports a newer release.
     image = (
         "itzg/minecraft-server@sha256:"
-        "8d5080d8dcd0a2629c2e4f248678373a337a40537ad6ef2857c7dbcda6e3eadd"
+        "a24eddcd8030a3d1debf24ab0a569203838481abf77bcf8225c9ee4254b066b1"
     )
     data_mount = "/data"
     # For the entrypoint to chown /data and drop to the run uid.

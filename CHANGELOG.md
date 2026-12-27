@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The Minecraft server image is `itzg/minecraft-server` 2026.12.0. Each Minecraft
+  world reinstalls on its next start.
+
 ### Security
 
 - The Docker socket proxy refuses `POST /containers/{id}/exec`. `EXEC: 0` did
