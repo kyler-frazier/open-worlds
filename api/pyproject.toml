@@ -1,6 +1,6 @@
 [project]
 name = "open-worlds"
-version = "0.1.0"
+version = "0.2.0"
 description = "Control-plane API and worker for the multi-game server management platform"
 readme = "README.md"
 license = "MIT"
