@@ -20,6 +20,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The Minecraft server image is `itzg/minecraft-server` 2026.12.0. Each Minecraft
   world reinstalls on its next start.
 
+### Fixed
+
+- The edge looks up `api` and `web` again when their addresses change. A
+  redeploy that recreated them could leave it answering 502 until restarted.
+
 ### Security
 
 - The Docker socket proxy refuses `POST /containers/{id}/exec`. `EXEC: 0` did
