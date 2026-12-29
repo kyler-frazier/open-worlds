@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Players can join Minecraft 26.4 worlds. The egress filter refused
+  `discovery.minecraftservices.com`, which 26.4 needs to find Mojang's login
+  services, and the client reported "Invalid session".
+
 ## [0.2.0] - 2026-12-26
 
 ### Added
