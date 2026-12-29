@@ -47,6 +47,9 @@ INSTALL = (
 
 #: The running server: player authentication, nothing else.
 PLAY = (
+    _e(MC, "discovery.minecraftservices.com", "tls", HTTPS,
+       "Mojang's service directory. 26.4 finds the login services through it, "
+       "with no built-in fallback; refused, no player can join."),
     _e(MC, "api.minecraftservices.com", "tls", HTTPS,
        "Microsoft account services: the server's signing keys at boot, and "
        "player profiles and keys checked on join."),
@@ -77,9 +80,6 @@ DENY = (
        "Forge's installer looks it up and never connects. Allowed while "
        "playing, for joins.", {"FORGE"}, stages={"install"}),
     # --- Refused only while playing: the install needs them.
-    _e(MC, "discovery.minecraftservices.com", None, (),
-       "Looks up where Mojang's services live, at every boot. The server falls "
-       "back to the built-in addresses and boots without it.", stages={"play"}),
     _e(MC, "fill.papermc.io", None, (),
        "Paper's update check at boot. Updates come from a reinstall.",
        {"PAPER"}, stages={"play"}),
