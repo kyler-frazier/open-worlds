@@ -12,6 +12,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `discovery.minecraftservices.com`, which 26.4 needs to find Mojang's login
   services, and the client reported "Invalid session".
 
+### Security
+
+- mc-router is 1.59.0, fixing GHSA-3v3x-36mw-ch4r: metric labels taken from
+  clients could run it out of memory, an unauthenticated denial of service on
+  the Minecraft port.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added

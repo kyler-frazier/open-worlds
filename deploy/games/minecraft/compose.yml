@@ -9,7 +9,7 @@ services:
   mc-router:
     profiles: ["minecraft"]
     # Pinned by digest; bump deliberately.
-    image: itzg/mc-router:1.58.7@sha256:bf3637c2b2c80e714732ba0f687d554f37e7fcfd2a8fca694a05bd58fc26d070
+    image: itzg/mc-router:1.59.0@sha256:a981ed3a7bf2cc52c573af1e905dd7b9844a33dfd598e6be32d104cc68a935d8
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
